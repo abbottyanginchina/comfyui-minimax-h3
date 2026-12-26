@@ -3,11 +3,8 @@
 # ComfyUI + MiniMax H3 (INT8) One-Click Deployment Script
 # Target: NVIDIA L4 (24GB VRAM) / RTX 3090 / RTX 4090 / Linux GPU Servers & Colab
 #
-# One-command usage:
-#   bash <(curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh)
-#
-# With options (e.g. mainland China mirror):
-#   bash <(curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh) --mirror modelscope
+# Quick start (Colab / Linux GPU):
+#   git clone https://github.com/abbottyanginchina/comfyui-minimax-h3.git && cd comfyui-minimax-h3 && bash deploy.sh
 # ==============================================================================
 
 set -Eeuo pipefail
