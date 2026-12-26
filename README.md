@@ -6,29 +6,29 @@
 
 ## 一键部署命令
 
-将本仓库推送到你的 GitHub 后，任何人在目标 Linux GPU 服务器上只需运行**一条命令**（将 `<YOUR_USERNAME>/<YOUR_REPO>` 替换为你的 GitHub 仓库名）：
+在目标 Linux GPU 服务器或 Colab 终端中只需运行**一条命令**：
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/deploy.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh)
 ```
 
 ### 常用变体命令
 
 ```bash
 # 国内服务器推荐使用 ModelScope 镜像源（无需科学上网）
-bash <(curl -fsSL https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/deploy.sh) --mirror modelscope
+bash <(curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh) --mirror modelscope
 
 # 或者使用 hf-mirror 镜像 + 不开启公网隧道（直接使用服务器 IP:8188）
-bash <(curl -fsSL https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/deploy.sh) --mirror hf-mirror --tunnel none
+bash <(curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh) --mirror hf-mirror --tunnel none
 
 # 同时下载 FL2VA (文生/图生/首尾帧) + Ref2VA (参考生视频)
-bash <(curl -fsSL https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/deploy.sh) --variant both
+bash <(curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh) --variant both
 
 # 仅安装和下载模型，不立即启动 ComfyUI
-bash <(curl -fsSL https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/deploy.sh) --install-only
+bash <(curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh) --install-only
 
 # 预览将要执行的步骤和所有模型下载链接（不实际下载）
-bash <(curl -fsSL https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_REPO>/main/deploy.sh) --dry-run
+bash <(curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh) --dry-run
 ```
 
 安装完成后，后续重启 ComfyUI 无需重新运行部署脚本，直接执行生成的启动脚本即可：
@@ -85,15 +85,10 @@ bash /content/ComfyUI/start_comfyui.sh --port 8188 --tunnel cloudflared
 
 ---
 
-## 推送到你的 GitHub 仓库
+## 克隆仓库运行（可选）
 
 ```bash
-cd /content/comfyui-minimax-h3
-git init -b main
-git add .
-git commit -m "feat: one-click ComfyUI + MiniMax H3 INT8 deploy script"
-git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
-git push -u origin main
+git clone https://github.com/abbottyanginchina/comfyui-minimax-h3.git
+cd comfyui-minimax-h3
+bash deploy.sh
 ```
-
-推送完成后，把上方 README 里的 `<YOUR_USERNAME>/<YOUR_REPO>` 替换成你的仓库名即可分享给他人一键使用。
