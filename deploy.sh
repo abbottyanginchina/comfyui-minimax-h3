@@ -4,7 +4,7 @@
 # Target: NVIDIA L4 (24GB VRAM) / RTX 3090 / RTX 4090 / Linux GPU Servers & Colab
 #
 # Quick start (Colab / Linux GPU):
-#   git clone https://github.com/abbottyanginchina/comfyui-minimax-h3.git && cd comfyui-minimax-h3 && bash deploy.sh
+#   curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh | bash
 # ==============================================================================
 
 set -Eeuo pipefail

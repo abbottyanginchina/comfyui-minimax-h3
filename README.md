@@ -1,28 +1,31 @@
 # ComfyUI + MiniMax H3 (INT8) 一键部署
 
-在全新的 **Google Colab (L4 24GB)** 或 Linux GPU 服务器上，一条命令完成 ComfyUI、ComfyUI-Manager、**MiniMax H3 INT8** 全套模型、官方工作流与 Cloudflare 公网链接的部署和启动。
+在全新的 **Google Colab (L4 24GB)** 或 Linux GPU 服务器上，一条命令完成 ComfyUI、ComfyUI-Manager、**MiniMax H3 INT8** 全套模型、官方工作流与 **Cloudflare 公网链接**的部署和启动。
 
 ---
 
 ## 一键部署
 
 ### 在 Colab 代码单元格中运行
-新建一个空白 Colab（运行时选择 **L4 GPU**），新建一个代码格直接粘贴运行：
+新建空白 Colab（运行时选择 **L4 GPU**），粘贴运行这一条命令即可：
 
 ```bash
-!git clone https://github.com/abbottyanginchina/comfyui-minimax-h3.git && cd comfyui-minimax-h3 && bash deploy.sh
+!curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh | bash
 ```
 
 ### 在终端中运行
 ```bash
-git clone https://github.com/abbottyanginchina/comfyui-minimax-h3.git && cd comfyui-minimax-h3 && bash deploy.sh
+curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh | bash
 ```
 
-> 运行完毕后，终端会输出 `ComfyUI Public URL: https://xxxx.trycloudflare.com`，点击链接即可打开 ComfyUI。
-> 在页面左侧 **Workflows**（或 **Template Library → Video → MiniMax H3**）中直接选择 `video_minimax_h3_t2v.json` / `video_minimax_h3_i2v.json` 即可开始生成。
+> 运行结束后会自动启动 ComfyUI 与 Cloudflare Tunnel，终端会打印出可直接点击的公网链接：
+> ```text
+> ComfyUI Public URL: https://xxxx-xxxx.trycloudflare.com
+> ```
+> 打开页面后，在左侧 **Workflows**（或 **Template Library → Video → MiniMax H3**）中选择 `video_minimax_h3_t2v.json` / `video_minimax_h3_i2v.json` 即可开始生成。
 
 ### 后续重启 ComfyUI
-模型已下载完成时，无需重新部署，直接启动即可：
+模型已下载完成时，无需重新部署，直接重启即可：
 
 ```bash
 bash /content/ComfyUI/start_comfyui.sh
@@ -49,18 +52,18 @@ bash /content/ComfyUI/start_comfyui.sh
 
 ## 常用可选参数
 
-直接在 `bash deploy.sh` 后面追加参数即可：
+需要自定义参数时，在 `| bash` 后加上 `-s --` 即可：
 
 ```bash
 # 同时下载 FL2VA (文生/图生/首尾帧) + Ref2VA (参考生视频，共约 61 GB)
-bash deploy.sh --variant both
+curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh | bash -s -- --variant both
 
 # 只部署 ComfyUI，不下载 MiniMax H3 模型
-bash deploy.sh --variant none
+curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh | bash -s -- --variant none
 
 # 仅安装与下载模型，不立即启动
-bash deploy.sh --install-only
+curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh | bash -s -- --install-only
 
 # 查看完整参数列表
-bash deploy.sh --help
+curl -fsSL https://raw.githubusercontent.com/abbottyanginchina/comfyui-minimax-h3/main/deploy.sh | bash -s -- --help
 ```
