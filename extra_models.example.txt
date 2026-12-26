@@ -1,0 +1,15 @@
+# Extra models list for deploy.sh (--extra-models extra_models.txt)
+# Format: <models_subdir> <url> [optional_output_filename]
+#
+# Lines starting with # are comments.
+# For Civitai URLs, export CIVITAI_API_TOKEN="your_token" before running deploy.sh.
+# For gated Hugging Face URLs, export HF_TOKEN="your_token" before running deploy.sh.
+
+# Example 1: MiniMax H3 4-step Turbo LoRA (768p)
+# loras https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors
+
+# Example 2: MiniMax H3 style embedding
+# embeddings https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/embeddings/minimaxh3_art_is_explosion.safetensors
+
+# Example 3: Civitai checkpoint (requires CIVITAI_API_TOKEN)
+# checkpoints https://civitai.com/api/download/models/2071650 cyberrealisticPony_v127Alt.safetensors

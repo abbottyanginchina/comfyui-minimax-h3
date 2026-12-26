@@ -1,0 +1,13 @@
+# Downloaded repos, weights, and runtime artifacts
+ComfyUI/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.aria2
+*.deb
+*.log
+.venv/
+__pycache__/
+extra_models.txt
